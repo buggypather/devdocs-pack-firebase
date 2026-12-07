@@ -12,11 +12,20 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><a href="app-check.customprovideroptions#customprovideroptionsgetlimitedusetoken">getLimitedUseToken</a></td>
+<td>() =&gt; Promise&lt;<a href="app-check.appchecktoken">AppCheckToken</a><!-- -->&gt;</td>
+<td>Function to get a limited-use App Check token through a custom provider service. <br/> If you don&#39;t expect the consumers of your custom provider to request limited-use tokens, you can omit this method when implementing your custom provider. If you do so, whenever a limited-use token is requested, the <a href="app-check.customprovideroptions#customprovideroptionsgettoken">CustomProviderOptions.getToken</a> method will be invoked instead.</td>
+</tr>
+<tr>
 <td><a href="app-check.customprovideroptions#customprovideroptionsgettoken">getToken</a></td>
 <td>() =&gt; Promise&lt;<a href="app-check.appchecktoken">AppCheckToken</a><!-- -->&gt;</td>
 <td>Function to get an App Check token through a custom provider service.</td>
 </tr>
 </tbody></table>
+<h2 id="customprovideroptionsgetlimitedusetoken">CustomProviderOptions.getLimitedUseToken</h2>
+<p>Function to get a limited-use App Check token through a custom provider service. <br/> If you don&#39;t expect the consumers of your custom provider to request limited-use tokens, you can omit this method when implementing your custom provider. If you do so, whenever a limited-use token is requested, the <a href="app-check.customprovideroptions#customprovideroptionsgettoken">CustomProviderOptions.getToken</a> method will be invoked instead.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">getLimitedUseToken?: () =&gt; Promise&lt;AppCheckToken&gt;;</pre>
 <h2 id="customprovideroptionsgettoken">CustomProviderOptions.getToken</h2>
 <p>Function to get an App Check token through a custom provider service.</p>
 <p><b>Signature:</b></p>

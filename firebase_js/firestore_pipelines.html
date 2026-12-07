@@ -29,7 +29,7 @@
 </tr>
 <tr>
 <td><a href="firestore_pipelines#rank">rank()</a></td>
-<td><b><i>(Public Preview)</i></b> Returns the rank of each document within its partition according to the window&#39;s sort order. Documents with equal sort values receive the same rank, and the following rank is skipped. The window must specify exactly one sort ordering.<!-- -->Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a></td>
+<td>Returns the rank of each document within its partition according to the window&#39;s sort order. Documents with equal sort values receive the same rank, and the following rank is skipped. The window must specify exactly one sort ordering.</td>
 </tr>
 <tr>
 <td><a href="firestore_pipelines#score">score()</a></td>
@@ -1654,7 +1654,7 @@
 </tr>
 <tr>
 <td><a href="firestore_pipelines.aliasedwindowfunction">AliasedWindowFunction</a></td>
-<td><b><i>(Public Preview)</i></b> A <a href="firestore_lite_pipelines.windowfunction">WindowFunction</a> with an alias.<!-- -->Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a></td>
+<td>A <a href="firestore_lite_pipelines.windowfunction">WindowFunction</a> with an alias.</td>
 </tr>
 <tr>
 <td><a href="firestore_pipelines.booleanexpression">BooleanExpression</a></td>
@@ -1694,7 +1694,7 @@
 </tr>
 <tr>
 <td><a href="firestore_pipelines.windowfunction">WindowFunction</a></td>
-<td><b><i>(Public Preview)</i></b> A function that is evaluated over a window frame of documents, as part of an <a href="firestore_lite_pipelines.pipeline#pipelineaddwindowfields">Pipeline.addWindowFields()</a> stage.<!-- -->Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a><!-- -->A <code>WindowFunction</code> is created either by one of the dedicated window function factories (such as <a href="firestore_lite_pipelines#rank">rank()</a><!-- -->), or by calling <code>over()</code> on an <a href="firestore_lite_pipelines.aggregatefunction">AggregateFunction</a><!-- -->.</td>
+<td>A function that is evaluated over a window frame of documents, as part of an <a href="firestore_lite_pipelines.pipeline#pipelineaddwindowfields">Pipeline.addWindowFields()</a> stage.<!-- -->A <code>WindowFunction</code> is created either by one of the dedicated window function factories (such as <a href="firestore_lite_pipelines#rank">rank()</a><!-- -->), or by calling <code>over()</code> on an <a href="firestore_lite_pipelines.aggregatefunction">AggregateFunction</a><!-- -->.</td>
 </tr>
 </tbody></table>
 <h2 id="interfaces">Interfaces</h2>
@@ -1707,7 +1707,7 @@
 </thead>
 <tbody><tr>
 <td><a href="firestore_pipelines.documentwindowframe">DocumentWindowFrame</a></td>
-<td><b><i>(Public Preview)</i></b> Defines a document-count based window frame relative to the position of the current document in the group.<!-- -->Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a><!-- -->Specifying <code>sort</code> on the enclosing <a href="firestore_lite_pipelines#windowspec">WindowSpec</a> is optional for <code>documents</code> window frames; if no <code>sort</code> expressions are specified, documents are processed in incoming stream (fetch) order.</td>
+<td>Defines a document-count based window frame relative to the position of the current document in the group.<!-- -->Specifying <code>sort</code> on the enclosing <a href="firestore_lite_pipelines#windowspec">WindowSpec</a> is optional for <code>documents</code> window frames; if no <code>sort</code> expressions are specified, documents are processed in incoming stream (fetch) order.</td>
 </tr>
 <tr>
 <td><a href="firestore_pipelines.pipelineexecuteoptions">PipelineExecuteOptions</a></td>
@@ -1715,7 +1715,7 @@
 </tr>
 <tr>
 <td><a href="firestore_pipelines.rangewindowframe">RangeWindowFrame</a></td>
-<td><b><i>(Public Preview)</i></b> Defines a range-value based window frame relative to the sort value(s) of the current document.<!-- -->Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a><!-- -->One or more <code>sort</code> expressions must be specified on the enclosing <a href="firestore_lite_pipelines#windowspec">WindowSpec</a> when using a <code>range</code> window frame. Range frames with numeric or time-unit offsets require a single numeric or timestamp <code>sort</code> expression, whereas frames bounded only by <code>'current'</code> and <code>'unbounded'</code> support multiple <code>sort</code> expressions and non-numeric sort values (such as strings or booleans).</td>
+<td>Defines a range-value based window frame relative to the sort value(s) of the current document.<!-- -->One or more <code>sort</code> expressions must be specified on the enclosing <a href="firestore_lite_pipelines#windowspec">WindowSpec</a> when using a <code>range</code> window frame. Range frames with numeric or time-unit offsets require a single numeric or timestamp <code>sort</code> expression, whereas frames bounded only by <code>'current'</code> and <code>'unbounded'</code> support multiple <code>sort</code> expressions and non-numeric sort values (such as strings or booleans).</td>
 </tr>
 <tr>
 <td><a href="firestore_pipelines.selectable">Selectable</a></td>
@@ -1736,7 +1736,7 @@
 </tr>
 <tr>
 <td><a href="firestore_pipelines#addwindowfieldsstageoptions">AddWindowFieldsStageOptions</a></td>
-<td><b><i>(Public Preview)</i></b> Options defining how an AddWindowFieldsStage is evaluated. See <a href="firestore_lite_pipelines.pipeline#pipelineaddwindowfields">Pipeline.addWindowFields()</a><!-- -->.<!-- -->Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a></td>
+<td>Options defining how an AddWindowFieldsStage is evaluated. See <a href="firestore_lite_pipelines.pipeline#pipelineaddwindowfields">Pipeline.addWindowFields()</a><!-- -->.</td>
 </tr>
 <tr>
 <td><a href="firestore_pipelines#aggregatestageoptions">AggregateStageOptions</a></td>
@@ -1864,7 +1864,7 @@
 </tr>
 <tr>
 <td><a href="firestore_pipelines#windowspec">WindowSpec</a></td>
-<td><b><i>(Public Preview)</i></b> A type that specifies a window frame, over which a window function will be evaluated.<!-- -->Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a><!-- -->Default frame behavior: - If <code>sort</code> is not specified, the default frame is <code>documents</code> from <code>'unbounded'</code> preceding to <code>'unbounded'</code> following (the entire partition/group). - If <code>sort</code> is specified, the default frame is <code>range</code> from <code>'unbounded'</code> preceding to <code>'current'</code> following (which includes all documents tied with the current document&#39;s sort value(s)).</td>
+<td>A type that specifies a window frame, over which a window function will be evaluated.<!-- -->Default frame behavior: <ul> <li>If <code>sort</code> is not specified, the default frame is <code>documents</code> from <code>'unbounded'</code> preceding to <code>'unbounded'</code> following (the entire partition/group).</li> <li>If <code>sort</code> is specified, the default frame is <code>range</code> from <code>'unbounded'</code> preceding to <code>'current'</code> following (which includes all documents tied with the current document&#39;s sort value(s)).</li> </ul></td>
 </tr>
 </tbody></table>
 <h2 id="function">function()</h2>
@@ -1912,11 +1912,7 @@ currentTimestamp()</pre>
 <pre data-language="typescript">// Generate a random number between 0.0 and 1.0.
 rand();</pre>
 <h3 id="rank">rank()</h3>
-<blockquote>
-<p>This API is provided as a preview for developers and may change based on feedback that we receive. Do not use this API in a production environment.</p>
-</blockquote>
 <p>Returns the rank of each document within its partition according to the window&#39;s sort order. Documents with equal sort values receive the same rank, and the following rank is skipped. The window must specify exactly one sort ordering.</p>
-<p>Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a></p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">export declare function rank(): WindowFunction;</pre>
 <p><b>Returns:</b></p>
@@ -13339,11 +13335,7 @@ vectorLength(field(&quot;embedding&quot;));</pre>
   fields: Selectable[];
 };</pre>
 <h2 id="addwindowfieldsstageoptions">AddWindowFieldsStageOptions</h2>
-<blockquote>
-<p>This API is provided as a preview for developers and may change based on feedback that we receive. Do not use this API in a production environment.</p>
-</blockquote>
 <p>Options defining how an AddWindowFieldsStage is evaluated. See <a href="firestore_lite_pipelines.pipeline#pipelineaddwindowfields">Pipeline.addWindowFields()</a><!-- -->.</p>
-<p>Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a></p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">export declare type AddWindowFieldsStageOptions = StageOptions &amp; {
   window: WindowSpec;
@@ -13589,12 +13581,8 @@ let c = { a: &quot;foo&quot;, y: &quot;foo&quot; } // Not OK</pre>
   condition: BooleanExpression;
 };</pre>
 <h2 id="windowspec">WindowSpec</h2>
-<blockquote>
-<p>This API is provided as a preview for developers and may change based on feedback that we receive. Do not use this API in a production environment.</p>
-</blockquote>
 <p>A type that specifies a window frame, over which a window function will be evaluated.</p>
-<p>Window Functions SDK features are in preview until the backend feature launches. Look for launch announcement at: <a href="https://docs.cloud.google.com/firestore/docs/release-notes">https://docs.cloud.google.com/firestore/docs/release-notes</a></p>
-<p>Default frame behavior: - If <code>sort</code> is not specified, the default frame is <code>documents</code> from <code>&#39;unbounded&#39;</code> preceding to <code>&#39;unbounded&#39;</code> following (the entire partition/group). - If <code>sort</code> is specified, the default frame is <code>range</code> from <code>&#39;unbounded&#39;</code> preceding to <code>&#39;current&#39;</code> following (which includes all documents tied with the current document&#39;s sort value(s)).</p>
+<p>Default frame behavior: <ul> <li>If <code>sort</code> is not specified, the default frame is <code>documents</code> from <code>&#39;unbounded&#39;</code> preceding to <code>&#39;unbounded&#39;</code> following (the entire partition/group).</li> <li>If <code>sort</code> is specified, the default frame is <code>range</code> from <code>&#39;unbounded&#39;</code> preceding to <code>&#39;current&#39;</code> following (which includes all documents tied with the current document&#39;s sort value(s)).</li> </ul></p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">export declare type WindowSpec = {
   partition?: Array&lt;string | Expression&gt;;
