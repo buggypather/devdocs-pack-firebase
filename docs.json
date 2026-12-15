@@ -5,10 +5,10 @@
       "name": "Firebase JS SDK",
       "slug": "firebase_js",
       "type": "simple",
-      "source_commit": "7b0522b1a75281ce91ed8df4ec87461cd18e2574",
-      "mtime": 1796673187,
-      "db_size": 4122187,
-      "db_hash": "f3a0b5eb09bd8a60",
+      "source_commit": "4fe8bad4f3ccdaca37cee58f65bbfb6bbc29401e",
+      "mtime": 1797300385,
+      "db_size": 4138890,
+      "db_hash": "f27ad40e515e00a0",
       "links": {
         "home": "https://firebase.google.com/docs/reference/js",
         "code": "https://github.com/firebase/firebase-js-sdk"

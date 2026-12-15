@@ -114,7 +114,7 @@ const result = await signInWithEmailAndPassword(auth, email, password);
 <p>Promise&lt;void&gt;</p>
 <h2 id="usergetidtoken">User.getIdToken()</h2>
 <p>Returns a JSON Web Token (JWT) used to identify the user to a Firebase service.</p>
-<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one.</p>
+<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one. If refreshing the token fails because the refresh token is missing, revoked, or invalidated (for example, when the user is deleted or their email or password is changed), this rejects with <code>auth/user-token-expired</code> and signs the user out, requiring re-authentication.</p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">getIdToken(forceRefresh?: boolean): Promise&lt;string&gt;;</pre>
 <h4 id="parameters">Parameters</h4>
@@ -136,7 +136,7 @@ const result = await signInWithEmailAndPassword(auth, email, password);
 <p>Promise&lt;string&gt;</p>
 <h2 id="usergetidtokenresult">User.getIdTokenResult()</h2>
 <p>Returns a deserialized JSON Web Token (JWT) used to identify the user to a Firebase service.</p>
-<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one.</p>
+<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one. If refreshing the token fails because the refresh token is missing, revoked, or invalidated (for example, when the user is deleted or their email or password is changed), this rejects with <code>auth/user-token-expired</code> and signs the user out, requiring re-authentication.</p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">getIdTokenResult(forceRefresh?: boolean): Promise&lt;IdTokenResult&gt;;</pre>
 <h4 id="parameters-1">Parameters</h4>

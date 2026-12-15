@@ -1737,7 +1737,7 @@ const operationType = result.operationType;</pre>
 <p>Promise&lt;void&gt;</p>
 <h3 id="getidtoken_ce7d429">getIdToken(user, forceRefresh)</h3>
 <p>Returns a JSON Web Token (JWT) used to identify the user to a Firebase service.</p>
-<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one.</p>
+<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one. If refreshing the token fails because the refresh token is missing, revoked, or invalidated (for example, when the user is deleted or their email or password is changed), this rejects with <code>auth/user-token-expired</code> and signs the user out, requiring re-authentication.</p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">export declare function getIdToken(user: User, forceRefresh?: boolean): Promise&lt;string&gt;;</pre>
 <h4 id="parameters-35">Parameters</h4>
@@ -1764,7 +1764,7 @@ const operationType = result.operationType;</pre>
 <p>Promise&lt;string&gt;</p>
 <h3 id="getidtokenresult_ce7d429">getIdTokenResult(user, forceRefresh)</h3>
 <p>Returns a deserialized JSON Web Token (JWT) used to identify the user to a Firebase service.</p>
-<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one.</p>
+<p>Returns the current token if it has not expired or if it will not expire in the next five minutes. Otherwise, this will refresh the token and return a new one. If refreshing the token fails because the refresh token is missing, revoked, or invalidated (for example, when the user is deleted or their email or password is changed), this rejects with <code>auth/user-token-expired</code> and signs the user out, requiring re-authentication.</p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">export declare function getIdTokenResult(user: User, forceRefresh?: boolean): Promise&lt;IdTokenResult&gt;;</pre>
 <h4 id="parameters-36">Parameters</h4>

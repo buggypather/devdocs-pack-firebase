@@ -37,7 +37,7 @@
 <tr>
 <td><a href="crashlytics.crashlyticsoptions#crashlyticsoptionsfeatures">features</a></td>
 <td><a href="crashlytics.crashlyticsfeature">CrashlyticsFeature</a><!-- -->[]</td>
-<td><b>(EXPERIMENTAL)</b> Optional list of Crashlytics features (such as <a href="crashlytics#breadcrumbs">breadcrumbs()</a><!-- -->) to enable.<!-- -->When <a href="crashlytics#breadcrumbs">breadcrumbs()</a> is included, Crashlytics collects OpenTelemetry spans (such as Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (such as navigation events, Web Vitals, user actions, and visibility lifecycle events), buffering them in memory and exporting them when an error occurs.</td>
+<td><b>(EXPERIMENTAL)</b> Optional list of Crashlytics features (such as <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a><!-- -->) to enable.<!-- -->When <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a> is included, Crashlytics collects the telemetry selected by its <code>capture</code> option, which can include OpenTelemetry spans (such as Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (such as navigation events, Web Vitals, user actions, and visibility lifecycle events), buffering them in memory and exporting them when an error occurs.</td>
 </tr>
 <tr>
 <td><a href="crashlytics.crashlyticsoptions#crashlyticsoptionsregion">region</a></td>
@@ -80,15 +80,19 @@
 <p><b>Signature:</b></p>
 <pre data-language="typescript">endpointUrl?: string;</pre>
 <h2 id="crashlyticsoptionsfeatures">CrashlyticsOptions.features</h2>
-<p><b>(EXPERIMENTAL)</b> Optional list of Crashlytics features (such as <a href="crashlytics#breadcrumbs">breadcrumbs()</a><!-- -->) to enable.</p>
-<p>When <a href="crashlytics#breadcrumbs">breadcrumbs()</a> is included, Crashlytics collects OpenTelemetry spans (such as Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (such as navigation events, Web Vitals, user actions, and visibility lifecycle events), buffering them in memory and exporting them when an error occurs.</p>
+<p><b>(EXPERIMENTAL)</b> Optional list of Crashlytics features (such as <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a><!-- -->) to enable.</p>
+<p>When <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a> is included, Crashlytics collects the telemetry selected by its <code>capture</code> option, which can include OpenTelemetry spans (such as Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (such as navigation events, Web Vitals, user actions, and visibility lifecycle events), buffering them in memory and exporting them when an error occurs.</p>
 <p><b>Signature:</b></p>
 <pre data-language="typescript">features?: CrashlyticsFeature[];</pre>
 <h3 id="example">Example</h3>
-<pre data-language="ts">import { getCrashlytics, breadcrumbs } from 'firebase/crashlytics';
+<pre data-language="ts">import {
+  getCrashlytics,
+  breadcrumbs,
+  all
+} from 'firebase/crashlytics';
 
 const crashlytics = getCrashlytics(app, {
-  features: [breadcrumbs()]
+  features: [breadcrumbs({ capture: all() })]
 });</pre>
 <h2 id="crashlyticsoptionsregion">CrashlyticsOptions.region</h2>
 <blockquote>

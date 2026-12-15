@@ -21,8 +21,40 @@
 <td></td>
 </tr>
 <tr>
-<td><a href="crashlytics#breadcrumbs">breadcrumbs()</a></td>
-<td><b>(EXPERIMENTAL)</b> Enables Crashlytics breadcrumb and trace telemetry collection when passed in <a href="crashlytics.crashlyticsoptions#crashlyticsoptionsfeatures">CrashlyticsOptions.features</a><!-- -->.<!-- -->When enabled, Crashlytics collects OpenTelemetry spans (such as Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (such as navigation events, Web Vitals, user actions, and visibility lifecycle events), buffering them in memory and exporting them when an error occurs.</td>
+<td><a href="crashlytics#all">all()</a></td>
+<td><b>(EXPERIMENTAL)</b> Returns every available breadcrumb instrumentation, for use as the <code>capture</code> option of <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a><!-- -->. Using this includes all instrumentations in the application bundle.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#documentloads">documentLoads()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures document load timing as spans.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#fetchrequests">fetchRequests()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures <code>fetch</code> requests as spans.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#lifecycleevents">lifecycleEvents()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures page lifecycle events (the page moving to the foreground or the background) as breadcrumb logs.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#navigationtimings">navigationTimings()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures browser navigation timing for page loads as breadcrumb logs.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#routechanges">routeChanges()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures route changes (navigation events) as breadcrumb logs. This requires one of the Crashlytics framework integrations (React Router, Next.js, or Angular) to report navigations.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#useractions">userActions()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures user actions (clicks) as breadcrumb logs.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#webvitals">webVitals()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures Core Web Vitals as breadcrumb logs.</td>
+</tr>
+<tr>
+<td><a href="crashlytics#xhrrequests">xhrRequests()</a></td>
+<td><b>(EXPERIMENTAL)</b> Captures <code>XMLHttpRequest</code> requests as spans.</td>
 </tr>
 <tr>
 <td><b>function(crashlytics, ...)</b></td>
@@ -40,6 +72,14 @@
 <td><a href="crashlytics#recorderror_71ca165">recordError(crashlytics, error, attributes)</a></td>
 <td><b><i>(Public Preview)</i></b> Queues an error to be uploaded to the Firebase Crashlytics API.</td>
 </tr>
+<tr>
+<td><b>function(options, ...)</b></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="crashlytics#breadcrumbs_74cad04">breadcrumbs(options)</a></td>
+<td><b>(EXPERIMENTAL)</b> Enables Crashlytics breadcrumb and trace telemetry collection when passed in <a href="crashlytics.crashlyticsoptions#crashlyticsoptionsfeatures">CrashlyticsOptions.features</a><!-- -->. The <code>capture</code> option selects which instrumentations Crashlytics runs automatically, such as OpenTelemetry spans (Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (navigation events, Web Vitals, user actions, and visibility lifecycle events). Captured telemetry is buffered in memory and exported when an error occurs. Pass <a href="crashlytics#all">all()</a> to enable all instrumentations, or <code>[]</code> to buffer only custom logs without automatic instrumentations. Only the instrumentations that are imported are included in the application bundle.</td>
+</tr>
 </tbody></table>
 <h2 id="interfaces">Interfaces</h2>
 <table>
@@ -50,12 +90,16 @@
 </tr>
 </thead>
 <tbody><tr>
+<td><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></td>
+<td><b>(EXPERIMENTAL)</b> An opaque breadcrumb instrumentation object returned by instrumentation factory functions such as <a href="crashlytics#webvitals">webVitals()</a> or <a href="crashlytics#fetchrequests">fetchRequests()</a><!-- -->. Pass these to <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a> to choose what Crashlytics captures automatically.</td>
+</tr>
+<tr>
 <td><a href="crashlytics.crashlytics">Crashlytics</a></td>
 <td><b><i>(Public Preview)</i></b> An instance of the Firebase Crashlytics SDK.<!-- -->Do not create this instance directly. Instead, use <a href="crashlytics#getcrashlytics_a9d22a1">getCrashlytics()</a><!-- -->.</td>
 </tr>
 <tr>
 <td><a href="crashlytics.crashlyticsfeature">CrashlyticsFeature</a></td>
-<td><b>(EXPERIMENTAL)</b> An opaque feature plugin object returned by Crashlytics feature factory functions such as <a href="crashlytics#breadcrumbs">breadcrumbs()</a><!-- -->.</td>
+<td><b>(EXPERIMENTAL)</b> An opaque feature plugin object returned by Crashlytics feature factory functions such as <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a><!-- -->.</td>
 </tr>
 <tr>
 <td><a href="crashlytics.crashlyticsoptions">CrashlyticsOptions</a></td>
@@ -96,19 +140,70 @@
 <h3 id="example">Example</h3>
 <pre data-language="javascript">const crashlytics = getCrashlytics(app);</pre>
 <h2 id="function">function()</h2>
-<h3 id="breadcrumbs">breadcrumbs()</h3>
-<p><b>(EXPERIMENTAL)</b> Enables Crashlytics breadcrumb and trace telemetry collection when passed in <a href="crashlytics.crashlyticsoptions#crashlyticsoptionsfeatures">CrashlyticsOptions.features</a><!-- -->.</p>
-<p>When enabled, Crashlytics collects OpenTelemetry spans (such as Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (such as navigation events, Web Vitals, user actions, and visibility lifecycle events), buffering them in memory and exporting them when an error occurs.</p>
+<h3 id="all">all()</h3>
+<p><b>(EXPERIMENTAL)</b> Returns every available breadcrumb instrumentation, for use as the <code>capture</code> option of <a href="crashlytics#breadcrumbs_74cad04">breadcrumbs()</a><!-- -->. Using this includes all instrumentations in the application bundle.</p>
 <p><b>Signature:</b></p>
-<pre data-language="typescript">export declare function breadcrumbs(): CrashlyticsFeature;</pre>
+<pre data-language="typescript">export declare function all(): BreadcrumbInstrumentation[];</pre>
 <p><b>Returns:</b></p>
-<p><a href="crashlytics.crashlyticsfeature">CrashlyticsFeature</a></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a><!-- -->[]</p>
 <h3 id="example-1">Example</h3>
-<pre data-language="ts">import { getCrashlytics, breadcrumbs } from 'firebase/crashlytics';
+<pre data-language="ts">import {
+  getCrashlytics,
+  breadcrumbs,
+  all
+} from 'firebase/crashlytics';
 
 const crashlytics = getCrashlytics(app, {
-  features: [breadcrumbs()]
+  features: [breadcrumbs({ capture: all() })]
 });</pre>
+<h3 id="documentloads">documentLoads()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures document load timing as spans.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function documentLoads(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
+<h3 id="fetchrequests">fetchRequests()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures <code>fetch</code> requests as spans.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function fetchRequests(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
+<h3 id="lifecycleevents">lifecycleEvents()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures page lifecycle events (the page moving to the foreground or the background) as breadcrumb logs.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function lifecycleEvents(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
+<h3 id="navigationtimings">navigationTimings()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures browser navigation timing for page loads as breadcrumb logs.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function navigationTimings(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
+<h3 id="routechanges">routeChanges()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures route changes (navigation events) as breadcrumb logs. This requires one of the Crashlytics framework integrations (React Router, Next.js, or Angular) to report navigations.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function routeChanges(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
+<h3 id="useractions">userActions()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures user actions (clicks) as breadcrumb logs.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function userActions(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
+<h3 id="webvitals">webVitals()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures Core Web Vitals as breadcrumb logs.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function webVitals(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
+<h3 id="xhrrequests">xhrRequests()</h3>
+<p><b>(EXPERIMENTAL)</b> Captures <code>XMLHttpRequest</code> requests as spans.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function xhrRequests(): BreadcrumbInstrumentation;</pre>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a></p>
 <h2 id="functioncrashlytics-">function(crashlytics, ...)</h2>
 <h3 id="flush_16fdf66">flush(crashlytics)</h3>
 <blockquote>
@@ -200,6 +295,41 @@ const crashlytics = getCrashlytics(app, {
 </tbody></table>
 <p><b>Returns:</b></p>
 <p>void</p>
+<h2 id="functionoptions-">function(options, ...)</h2>
+<h3 id="breadcrumbs_74cad04">breadcrumbs(options)</h3>
+<p><b>(EXPERIMENTAL)</b> Enables Crashlytics breadcrumb and trace telemetry collection when passed in <a href="crashlytics.crashlyticsoptions#crashlyticsoptionsfeatures">CrashlyticsOptions.features</a><!-- -->. The <code>capture</code> option selects which instrumentations Crashlytics runs automatically, such as OpenTelemetry spans (Fetch, XMLHttpRequest, and Document Load) and breadcrumb logs (navigation events, Web Vitals, user actions, and visibility lifecycle events). Captured telemetry is buffered in memory and exported when an error occurs. Pass <a href="crashlytics#all">all()</a> to enable all instrumentations, or <code>[]</code> to buffer only custom logs without automatic instrumentations. Only the instrumentations that are imported are included in the application bundle.</p>
+<p><b>Signature:</b></p>
+<pre data-language="typescript">export declare function breadcrumbs(options: {
+    capture: BreadcrumbInstrumentation[];
+}): CrashlyticsFeature;</pre>
+<h4 id="parameters-4">Parameters</h4>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>options</td>
+<td>{ capture: <a href="crashlytics.breadcrumbinstrumentation">BreadcrumbInstrumentation</a><!-- -->[]; }</td>
+<td>Configuration for the breadcrumbs feature. <code>capture</code> is the list of instrumentations to enable.</td>
+</tr>
+</tbody></table>
+<p><b>Returns:</b></p>
+<p><a href="crashlytics.crashlyticsfeature">CrashlyticsFeature</a></p>
+<h3 id="example-2">Example</h3>
+<pre data-language="ts">import {
+  getCrashlytics,
+  breadcrumbs,
+  webVitals,
+  fetchRequests
+} from 'firebase/crashlytics';
+
+const crashlytics = getCrashlytics(app, {
+  features: [breadcrumbs({ capture: [webVitals(), fetchRequests()] })]
+});</pre>
 <div class="_attribution">
   <p class="_attribution-p">
     &copy; Google LLC<br>Licensed under the Apache License, Version 2.0.<br>
